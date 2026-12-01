@@ -197,15 +197,35 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
             {/* Actions / Links */}
             <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#262626]">
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#F5F3EF] px-4 py-2.5 text-xs font-semibold text-[#101010] transition-colors hover:bg-[#B8A27C]"
-              >
-                <Github size={15} />
-                <span>Inspect Repository on GitHub</span>
-              </a>
+              <div className="flex flex-wrap items-center gap-3">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#F5F3EF] px-4 py-2.5 text-xs font-semibold text-[#101010] transition-colors hover:bg-[#B8A27C]"
+                  >
+                    <ExternalLink size={15} />
+                    <span>Launch Live Demo</span>
+                  </a>
+                )}
+
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold transition-colors ${
+                      project.liveUrl
+                        ? 'border border-[#2C2C2C] bg-[#1A1A1A] text-[#F5F3EF] hover:border-[#B8A27C]/60 hover:text-[#B8A27C]'
+                        : 'bg-[#F5F3EF] text-[#101010] hover:bg-[#B8A27C]'
+                    }`}
+                  >
+                    <Github size={15} />
+                    <span>Inspect Repository on GitHub</span>
+                  </a>
+                )}
+              </div>
 
               <button
                 onClick={onClose}

@@ -2,8 +2,130 @@ import { Project } from '../types';
 
 export const projectsData: Project[] = [
   {
-    id: "aetheria-ai-marketplace",
+    id: "senro-ai-competitive-intelligence",
     number: "01",
+    title: "Senro.AI — Competitive Intelligence Platform",
+    subtitle: "Automated Market Signal Detection, Competitor Matrix & Battlecards",
+    category: "AI Systems",
+    year: "2025",
+    status: "Production Ready",
+    previewMockupType: "intelligence",
+    liveUrl: "https://senroai.vercel.app/login",
+    description: "An AI-powered competitive intelligence platform that tracks competitor changes, calculates threat scores, and synthesizes strategic counter-moves and sales battlecards.",
+    longDescription: "Senro.AI automates competitive market surveillance. By monitoring competitor URLs, pricing tiers, messaging shifts, and Google Places presence using Jina AI scraping and Hindsight Vectorize context indexing, it computes a Strategic Gap Index and generates executive briefings alongside ready-to-use sales battlecards.",
+    problemSolved: "Product and go-to-market teams spend dozens of hours manually auditing competitor updates without clear prioritization. Senro.AI distills noisy web changes into threat scores, head-to-head comparison matrices, and actionable counter-moves.",
+    features: [
+      "Live Market Signals & Threat Scoring: Continuous tracking of competitor pricing, product launches, and sentiment",
+      "Head-to-Head Competitor Matrix: Side-by-side comparison across category, pricing, sentiment, and risk levels",
+      "AI-Generated Sales Battlecards: Automated enablement briefs for handling pricing, SSO, and checkout objections",
+      "Strategic Recommended Actions: Categorized counter-moves across Pricing Strategy, Product Marketing, and Sales Enablement",
+      "Workspace Integrations & Digest Reports: Configurable tracking URLs with Jina AI, Vectorize (Hindsight), and email dispatch"
+    ],
+    architecture: {
+      frontend: "React, TypeScript, Tailwind CSS, Interactive Analytics Dashboard",
+      backend: "REST API, Scheduled Scraping Workers, Email Report Pipeline",
+      aiEngine: "Hindsight Vectorize Context, Jina AI Web Extraction, Strategic Counter-Move Synthesis",
+      deployment: "Vercel Edge Network"
+    },
+    technologies: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Python",
+      "Generative AI",
+      "Jina AI",
+      "Vectorize"
+    ],
+    metrics: [
+      { label: "Live Deployment", value: "senroai.vercel.app" },
+      { label: "Analysis Modes", value: "Matrix, Signals & Battlecards" },
+      { label: "Integrations", value: "Jina AI • Hindsight • Places API" }
+    ]
+  },
+  {
+    id: "vyuha-custom-ai-agent-platform",
+    number: "02",
+    title: "Vyuha — Custom AI Agent & RAG Platform",
+    subtitle: "No-Code RAG Chatbots, Autonomous Tool Agents & Embeddable Widget",
+    category: "Full-Stack",
+    year: "2025",
+    status: "Production Ready",
+    previewMockupType: "agent-platform",
+    liveUrl: "https://vyuha-delta.vercel.app/#/home",
+    description: "An AI-powered platform focused on making custom RAG chatbots and multi-step autonomous AI agents accessible to teams without dedicated ML engineering staff.",
+    longDescription: "Vyuha enables builders and organizations to architect custom AI assistants grounded in their own documents, URLs, and FAQs. Users can test agents in an interactive playground, discover or clone pre-built agents from a shared marketplace, and deploy anywhere via a single embeddable widget script or REST API.",
+    problemSolved: "Building and deploying production RAG chatbots or tool-equipped agents typically requires wiring vector stores, chunking pipelines, and API authentication from scratch. Vyuha unifies knowledge ingestion, playground testing, and one-snippet embedding into a single workspace.",
+    features: [
+      "Custom RAG & Multi-Step Agents: Build personalized assistants or tool-equipped autonomous agents with custom instructions",
+      "Unified Knowledge Base Ingestion: Connect documents, external website URLs, and batch FAQ datasets per agent",
+      "Pre-Configured Agent Marketplace: Discover, preview, and install templates like Code Reviewer, Lead Qualification, and Web Research agents",
+      "One-Line Embeddable Widget: Drop-in `<script src=\".../widget.v1.js\">` integration for WordPress, Webflow, React, and custom sites",
+      "Developer REST API & Key Rotation: Scoped one-time API keys with secure rotation and per-agent publish controls"
+    ],
+    architecture: {
+      frontend: "React, TypeScript, Tailwind CSS, Interactive Playground & Marketplace UI",
+      backend: "Node.js / REST API, Document & FAQ Ingestion Endpoints, API Key Auth",
+      aiEngine: "Retrieval-Augmented Generation (RAG), Multi-Agent Orchestration, Memory Context",
+      deployment: "Vercel + Embeddable CDN Widget (widget.v1.js)"
+    },
+    technologies: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "RAG",
+      "Prompt Engineering",
+      "REST API",
+      "Vercel"
+    ],
+    metrics: [
+      { label: "Live Deployment", value: "vyuha-delta.vercel.app" },
+      { label: "Deployment Modes", value: "Web Widget + REST API" },
+      { label: "Knowledge Sources", value: "Documents, URLs & Batch FAQs" }
+    ]
+  },
+  {
+    id: "grand-horizon-hotel",
+    number: "03",
+    title: "The Grand Horizon Hotel",
+    subtitle: "5-Star Luxury Resort Showcase, Booking Engine & Digital Concierge",
+    category: "Web & UI",
+    year: "2025",
+    status: "Production Ready",
+    previewMockupType: "grand-horizon",
+    liveUrl: "https://grand-horizon-hotel-ivory.vercel.app/",
+    githubUrl: "https://github.com/kanna-tan/grand-horizon-hotel",
+    description: "A luxury hospitality web application for a 5-star beachfront resort featuring suite availability search, gourmet table reservations, localization, and a digital concierge widget.",
+    longDescription: "Designed and engineered as a bespoke hospitality showcase with an editorial dark-and-gold palette. Beyond visual presentation, it implements interactive guest utilities including live multi-currency pricing conversion, internationalization hooks, weather unit switching, room availability filtering, and an integrated concierge chat drawer.",
+    problemSolved: "Generic hospitality templates feel static and fragmented. The Grand Horizon unifies high-contrast editorial typography with responsive booking workflows, dining reservations, and instant guest assistance in a single lightweight frontend.",
+    features: [
+      "Suite Availability & Booking Modal: Filter by check-in/out dates, adults, children, and suite tier with dynamic booking summaries",
+      "Luxury Suites & Fine Dining Showcase: Dedicated views for Oceanfront Penthouses, Villas, Amenities, and L'Horizon Gastronomie table reservations",
+      "Utility Bar Localization: Interactive currency selector, multi-language translation bindings (data-i18n), and Miami Beach °C/°F weather toggle",
+      "Interactive Concierge Chat Drawer: Built-in floating guest assistant widget with unread badges and instant inquiry routing",
+      "Modular Vanilla Architecture: Structured CSS design tokens (variables.css, animations.css) paired with Playfair Display & Poppins typography"
+    ],
+    architecture: {
+      frontend: "Semantic HTML5, Modular CSS3, Vanilla JavaScript, Font Awesome",
+      aiEngine: "Interactive Concierge Chat Widget",
+      deployment: "Vercel Static Edge Delivery"
+    },
+    technologies: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Responsive UI",
+      "Vercel",
+      "GitHub"
+    ],
+    metrics: [
+      { label: "Live Deployment", value: "grand-horizon-hotel-ivory.vercel.app" },
+      { label: "Interactive Modals", value: "Suite Booking & Table Reserve" },
+      { label: "Utilities", value: "i18n, Currency & Weather Toggle" }
+    ]
+  },
+  {
+    id: "aetheria-ai-marketplace",
+    number: "04",
     title: "Aetheria AI Creator Marketplace",
     subtitle: "AI-Native Creator Discovery & Campaign Briefing Engine",
     category: "AI & ML",
@@ -11,7 +133,7 @@ export const projectsData: Project[] = [
     status: "Prototype",
     previewMockupType: "marketplace",
     description: "An AI-native marketplace connecting AI content creators with brands and creative agencies looking for specialized generative talent.",
-    longDescription: "Aetheria bridges the gap between emerging generative AI creators and commercial agencies seeking high-fidelity AI-generated visuals, synth-audio, and synthetic media. The platform structures creative portfolios with verified prompt craft techniques, model checkpoints used, and campaign brief matching algorithms.",
+    longDescription: "Aetheria bridges the gap between emerging generative AI creators and commercial agencies seeking high-fidelity AI-generated visuals, synth-audio, and synthetic media. The platform structures creative portfolios with verified prompt craft techniques, model checkpoints used, and campaign brief matching workflows.",
     problemSolved: "Traditional creative platforms lack taxonomy for generative workflows—failing to disclose models used, licensing parameters, or prompt reproducibility. Aetheria provides structured transparency for both brands and AI artists.",
     features: [
       "AI Creator Discovery: Filter by synthetic media domain (visual, video, voice, 3D)",
@@ -22,7 +144,7 @@ export const projectsData: Project[] = [
     ],
     architecture: {
       frontend: "React / Next.js, Tailwind CSS, Framer Motion",
-      backend: "Node.js API endpoints, PostgreSQL / Prisma Schema",
+      backend: "Node.js API endpoints, Structured Schema",
       aiEngine: "Semantic Vector Search, Workflow Metadata Indexing",
       deployment: "Vercel Edge Network"
     },
@@ -38,87 +160,6 @@ export const projectsData: Project[] = [
       { label: "Target Creators", value: "Multi-modal AI Artists" },
       { label: "Workflow Taxonomy", value: "6 Core AI Disciplines" },
       { label: "Briefing Speed", value: "< 3 Min Intake" }
-    ],
-    githubUrl: "https://github.com/kanna-tan/aetheria-ai-marketplace"
-  },
-  {
-    id: "competitive-intelligence-platform",
-    number: "02",
-    title: "AI-Powered Competitive Intelligence Platform",
-    subtitle: "Automated Market Signal Detection & Strategic Synthesis",
-    category: "AI Systems",
-    year: "2024",
-    status: "In Development",
-    previewMockupType: "intelligence",
-    description: "An automated intelligence engine that tracks competitor changes, identifies market threats, and synthesizes strategic recommendations.",
-    longDescription: "Designed to solve the problem of manual market monitoring. The system periodically inspects competitor public touchpoints, monitors pricing adjustments, hiring surges, product changelogs, and messaging pivots, running LLM synthesis to produce executive-level threat summaries and tactical counter-moves.",
-    problemSolved: "Founders and product managers spend dozens of hours manually sifting through competitor updates without knowing what truly indicates a strategy pivot. This platform distills noise into prioritized actionable intelligence.",
-    features: [
-      "Automated Competitor Surveillance: Continuous observation of product pages, documentation, and release logs",
-      "Market Threat Scoring: Heuristic and AI-driven classification of competitor updates into risk levels",
-      "Strategic Action Recommendation: Generative synthesis proposing specific counter-actions",
-      "Diff & Pivot Detection: Visual and textual comparisons between historic and newly scraped snapshots",
-      "Digest Reports: Clean editorial briefings highlighting top shifts across monitored verticals"
-    ],
-    architecture: {
-      frontend: "React, Tailwind CSS, Lucide Icons, Data Visualization Canvas",
-      backend: "Python FastAPI, Scraping Crawlers, n8n Automation Hooks",
-      aiEngine: "LLM Strategic Synthesis, Entity Extraction & Categorization",
-      deployment: "Self-hosted / Cloud Function scheduled jobs"
-    },
-    technologies: [
-      "Python",
-      "Machine Learning",
-      "Generative AI",
-      "n8n",
-      "React",
-      "Tailwind CSS"
-    ],
-    metrics: [
-      { label: "Signal Latency", value: "Automated Hourly Sweeps" },
-      { label: "Threat Taxonomy", value: "4-Tier Risk Model" },
-      { label: "Synthesis Time", value: "< 15s Executive Summary" }
-    ],
-    githubUrl: "https://github.com/kanna-tan/competitive-intelligence-ai"
-  },
-  {
-    id: "custom-ai-agent-platform",
-    number: "03",
-    title: "Custom AI Agent Platform",
-    subtitle: "Accessible Autonomous Agent Construction & Tool Execution",
-    category: "Full-Stack",
-    year: "2024",
-    status: "In Development",
-    previewMockupType: "agent-platform",
-    description: "An AI-powered platform focused on making customized, autonomous AI agents accessible to non-technical users and teams without dedicated ML staff.",
-    longDescription: "While AI frameworks like LangChain or AutoGen are powerful, they require deep programming expertise. This platform enables users to define agent personas, connect external tools and APIs, establish guardrails, and run goal-oriented autonomous workflows through an intuitive, visual interface.",
-    problemSolved: "Democratizes autonomous agent setup by abstracting execution loops, system prompts, error retries, and tool schemas into approachable visual blocks without sacrificing developer control.",
-    features: [
-      "Visual Agent Persona Builder: Formulate role, tone, domain constraints, and execution boundaries",
-      "Tool Calling & API Integrations: Safe parameter mapping for search, webhooks, and database querying",
-      "Goal Decomposition: Automatic breakdown of high-level objectives into sequential step-by-step tasks",
-      "Execution Trace Viewer: Full visibility into reasoning steps, intermediate thoughts, and tool inputs/outputs",
-      "Safety & Human-in-the-Loop: Approval checkpoints before executing critical state-changing actions"
-    ],
-    architecture: {
-      frontend: "React, TypeScript, Tailwind CSS, State Machines",
-      backend: "Node.js / Express or Python API, WebSocket Streaming",
-      aiEngine: "Function Calling, ReAct (Reason + Act) loop orchestration",
-      deployment: "Containerized deployment with Vercel frontend"
-    },
-    technologies: [
-      "Python",
-      "JavaScript",
-      "React",
-      "Prompt Engineering",
-      "Node.js",
-      "Git"
-    ],
-    metrics: [
-      { label: "Setup Time", value: "< 2 Minutes to Deploy" },
-      { label: "Execution Trace", value: "100% Transparent Logs" },
-      { label: "Tool Schema", value: "OpenAPI Standard" }
-    ],
-    githubUrl: "https://github.com/kanna-tan/custom-ai-agent-platform"
+    ]
   }
 ];

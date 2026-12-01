@@ -3,7 +3,7 @@ export interface Project {
   number: string;
   title: string;
   subtitle: string;
-  category: 'AI & ML' | 'Full-Stack' | 'AI Systems';
+  category: 'AI & ML' | 'Full-Stack' | 'AI Systems' | 'Web & UI';
   year: string;
   description: string;
   longDescription: string;
@@ -19,9 +19,9 @@ export interface Project {
   technologies: string[];
   metrics?: { label: string; value: string }[];
   liveUrl?: string;
-  githubUrl: string;
+  githubUrl?: string;
   status: 'In Development' | 'Prototype' | 'Production Ready';
-  previewMockupType: 'marketplace' | 'intelligence' | 'agent-platform';
+  previewMockupType: 'marketplace' | 'intelligence' | 'agent-platform' | 'grand-horizon';
 }
 
 export interface SkillCategory {

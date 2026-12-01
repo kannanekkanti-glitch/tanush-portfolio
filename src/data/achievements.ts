@@ -3,12 +3,12 @@ import { AchievementItem } from '../types';
 export const achievementsData: AchievementItem[] = [
   {
     id: "project-milestone-aetheria",
-    title: "Architected 3 Multi-Disciplinary AI & Web Systems",
+    title: "Shipped Live AI Platforms & Web Applications",
     issuer: "Independent Project Portfolio",
-    year: "2024",
+    year: "2024 - 2025",
     type: "Open Source & Build",
-    description: "Designed, engineered, and documented three complete software systems: Aetheria AI Creator Marketplace, Competitive Intelligence Platform, and Custom AI Agent Builder.",
-    badge: "3 Systems Built",
+    description: "Designed, engineered, and deployed live applications on Vercel including Senro.AI (Competitive Intelligence), Vyuha (Custom AI Agent & RAG Platform), The Grand Horizon Hotel, and Aetheria.",
+    badge: "4 Systems Built",
     linkText: "View on GitHub",
     linkUrl: "https://github.com/kanna-tan",
     verified: true

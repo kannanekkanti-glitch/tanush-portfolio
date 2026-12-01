@@ -11,11 +11,14 @@ import {
   CheckCircle2,
   Terminal,
   Layers,
-  Database
+  Database,
+  Calendar,
+  MapPin,
+  Sun
 } from 'lucide-react';
 
 interface MockupProps {
-  type: 'marketplace' | 'intelligence' | 'agent-platform';
+  type: 'marketplace' | 'intelligence' | 'agent-platform' | 'grand-horizon';
 }
 
 export const ProjectMockup: React.FC<MockupProps> = ({ type }) => {
@@ -129,30 +132,30 @@ export const ProjectMockup: React.FC<MockupProps> = ({ type }) => {
             <div className="h-2.5 w-2.5 rounded-full bg-[#383838]" />
             <div className="h-2.5 w-2.5 rounded-full bg-[#383838]" />
             <div className="h-2.5 w-2.5 rounded-full bg-[#383838]" />
-            <span className="ml-2 font-mono text-[10px] text-[#A3A3A3]">radar-intel.internal/matrix</span>
+            <span className="ml-2 font-mono text-[10px] text-[#A3A3A3]">senroai.vercel.app/dashboard</span>
           </div>
           <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-amber-950/40 text-[10px] text-amber-400 font-mono border border-amber-800/40">
             <ShieldAlert size={10} />
-            <span>3 Critical Market Signals</span>
+            <span>Scraping Active</span>
           </div>
         </div>
 
         {/* Threat Score Panel */}
         <div className="p-4 border-b border-[#222222] bg-[#161616] flex items-center justify-between">
           <div>
-            <div className="text-[10px] font-mono uppercase text-[#A3A3A3] tracking-wider">Sector Threat Index</div>
+            <div className="text-[10px] font-mono uppercase text-[#A3A3A3] tracking-wider">Strategic Gap Index • Threat Score</div>
             <div className="text-xl font-bold text-[#F5F3EF] flex items-center gap-2 mt-0.5">
               <span>72.4</span>
               <span className="text-xs font-mono font-normal text-amber-400 bg-amber-950/40 px-1.5 py-0.5 rounded border border-amber-800/30">
-                Moderate-High
+                Competitor Matrix Active
               </span>
             </div>
           </div>
           <div className="text-right">
-            <div className="text-[10px] font-mono text-[#737373]">Surveillance Frequency</div>
+            <div className="text-[10px] font-mono text-[#737373]">Hindsight + Jina AI</div>
             <div className="text-xs font-mono text-[#F5F3EF] flex items-center gap-1 justify-end mt-0.5">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Real-time Cron (30m)</span>
+              <span>Live Signals (7d)</span>
             </div>
           </div>
         </div>
@@ -163,16 +166,16 @@ export const ProjectMockup: React.FC<MockupProps> = ({ type }) => {
           <div className="rounded-lg border border-red-950/50 bg-[#1A1515] p-2.5 text-xs">
             <div className="flex items-center justify-between mb-1">
               <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-red-950 text-red-400 border border-red-800/40 font-semibold">
-                PRICING PIVOT
+                PRICING STRATEGY
               </span>
-              <span className="text-[10px] font-mono text-[#737373]">18m ago</span>
+              <span className="text-[10px] font-mono text-[#737373]">Recommended Action</span>
             </div>
             <p className="text-[11px] text-[#F5F3EF] font-medium leading-snug">
-              Competitor "AlphaCloud" discounted API rates by 35% on enterprise tiers.
+              Adjust standard tier messaging to highlight transparent pricing against opaque enterprise models.
             </p>
             <div className="mt-1.5 text-[10px] font-mono text-[#B8A27C] flex items-center gap-1">
               <TrendingUp size={10} />
-              <span>AI Recommendation: Emphasize SLA reliability and bundled agent tooling.</span>
+              <span>Sales Enablement: Battlecard generated for checkout & SSO objections.</span>
             </div>
           </div>
 
@@ -180,12 +183,12 @@ export const ProjectMockup: React.FC<MockupProps> = ({ type }) => {
           <div className="rounded-lg border border-[#262626] bg-[#181818] p-2.5 text-xs">
             <div className="flex items-center justify-between mb-1">
               <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-blue-950 text-blue-400 border border-blue-800/40">
-                PRODUCT LAUNCH
+                BATTLECARD READY
               </span>
-              <span className="text-[10px] font-mono text-[#737373]">1h 40m ago</span>
+              <span className="text-[10px] font-mono text-[#737373]">Hindsight Vectorize</span>
             </div>
             <p className="text-[11px] text-[#F5F3EF] font-medium leading-snug">
-              Competitor "SynthEngine" updated docs with autonomous tool-calling primitives.
+              Head-to-head comparison matrix & executive email briefing ready to dispatch.
             </p>
           </div>
         </div>
@@ -193,7 +196,82 @@ export const ProjectMockup: React.FC<MockupProps> = ({ type }) => {
     );
   }
 
-  // Agent Platform Mockup
+  if (type === 'grand-horizon') {
+    return (
+      <div className="relative w-full h-full min-h-[300px] sm:min-h-[380px] bg-[#141414] rounded-xl border border-[#262626] overflow-hidden flex flex-col select-none font-sans">
+        {/* Header */}
+        <div className="flex items-center justify-between px-4 py-2.5 bg-[#181818] border-b border-[#262626]">
+          <div className="flex items-center gap-2">
+            <div className="h-2.5 w-2.5 rounded-full bg-[#383838]" />
+            <div className="h-2.5 w-2.5 rounded-full bg-[#383838]" />
+            <div className="h-2.5 w-2.5 rounded-full bg-[#383838]" />
+            <span className="ml-2 font-mono text-[10px] text-[#A3A3A3]">grand-horizon-hotel-ivory.vercel.app</span>
+          </div>
+          <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#221D15] text-[10px] text-[#B8A27C] font-mono border border-[#B8A27C]/30">
+            <Sun size={10} />
+            <span>Miami Beach • 27°C</span>
+          </div>
+        </div>
+
+        {/* Hero Showcase Banner */}
+        <div className="p-5 border-b border-[#222222] bg-gradient-to-br from-[#1A1611] via-[#141414] to-[#101010]">
+          <div className="flex items-center justify-between text-[10px] font-mono text-[#B8A27C] uppercase tracking-widest mb-1.5">
+            <span>5-Star Luxury Resort &amp; Suites</span>
+            <span>USD / EUR • EN / ES</span>
+          </div>
+          <h4 className="font-serif text-lg sm:text-xl text-[#F5F3EF] tracking-tight">
+            THE GRAND HORIZON
+          </h4>
+          <p className="text-[11px] text-[#A3A3A3] mt-1">
+            Oceanfront suites, L&apos;Horizon Gastronomie fine dining &amp; 24/7 digital concierge.
+          </p>
+        </div>
+
+        {/* Booking Search & Suites Preview */}
+        <div className="p-4 space-y-3 flex-1 bg-[#121212] flex flex-col justify-between">
+          {/* Quick Booking Bar */}
+          <div className="rounded-lg border border-[#2A2A2A] bg-[#181818] p-2.5 grid grid-cols-3 gap-2 text-[10px]">
+            <div className="border-r border-[#262626] pr-2">
+              <span className="font-mono text-[#737373] block">Check-in / Out</span>
+              <span className="text-[#F5F3EF] flex items-center gap-1 mt-0.5">
+                <Calendar size={10} className="text-[#B8A27C]" /> 3 Nights
+              </span>
+            </div>
+            <div className="border-r border-[#262626] pr-2">
+              <span className="font-mono text-[#737373] block">Suite Class</span>
+              <span className="text-[#F5F3EF] block mt-0.5 truncate">Executive Panorama</span>
+            </div>
+            <div className="flex items-center justify-center rounded bg-[#B8A27C] text-[#101010] font-semibold">
+              Check Availability
+            </div>
+          </div>
+
+          {/* Suites Grid */}
+          <div className="grid grid-cols-2 gap-2.5 text-xs">
+            <div className="rounded-lg border border-[#262626] bg-[#181818] p-2.5">
+              <div className="text-[10px] font-mono text-[#B8A27C]">OCEANFRONT</div>
+              <div className="text-xs font-serif text-[#F5F3EF] mt-0.5">Presidential Penthouse</div>
+              <div className="text-[10px] text-[#737373] mt-1">Private Infinity Pool &amp; Butler</div>
+            </div>
+            <div className="rounded-lg border border-[#262626] bg-[#181818] p-2.5">
+              <div className="text-[10px] font-mono text-[#B8A27C]">FINE DINING</div>
+              <div className="text-xs font-serif text-[#F5F3EF] mt-0.5">L&apos;Horizon Gastronomie</div>
+              <div className="text-[10px] text-[#737373] mt-1">Interactive Table Reservation</div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between pt-2 border-t border-[#202020] text-[10px] font-mono text-[#737373]">
+            <span className="flex items-center gap-1 text-[#A3A3A3]">
+              <MapPin size={10} className="text-[#B8A27C]" /> Interactive Concierge Chat Widget
+            </span>
+            <span className="text-[#B8A27C]">Live on Vercel</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Vyuha Agent Platform Mockup
   return (
     <div className="relative w-full h-full min-h-[300px] sm:min-h-[380px] bg-[#141414] rounded-xl border border-[#262626] overflow-hidden flex flex-col select-none font-sans">
       {/* Header */}
@@ -202,11 +280,11 @@ export const ProjectMockup: React.FC<MockupProps> = ({ type }) => {
           <div className="h-2.5 w-2.5 rounded-full bg-[#383838]" />
           <div className="h-2.5 w-2.5 rounded-full bg-[#383838]" />
           <div className="h-2.5 w-2.5 rounded-full bg-[#383838]" />
-          <span className="ml-2 font-mono text-[10px] text-[#A3A3A3]">agentbuilder.io/session/agt-902</span>
+          <span className="ml-2 font-mono text-[10px] text-[#A3A3A3]">vyuha-delta.vercel.app/#/home</span>
         </div>
         <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-950/40 text-[10px] text-emerald-400 font-mono border border-emerald-800/40">
           <Play size={9} />
-          <span>Agent Loop: Active</span>
+          <span>Vyuha Intelligence</span>
         </div>
       </div>
 
@@ -218,26 +296,26 @@ export const ProjectMockup: React.FC<MockupProps> = ({ type }) => {
             <div className="h-6 w-6 rounded bg-[#242424] text-[#B8A27C] flex items-center justify-center mb-1">
               <Bot size={13} />
             </div>
-            <span className="text-[10px] font-mono text-[#F5F3EF]">Supervisor</span>
-            <span className="text-[8px] text-[#737373]">Goal Dispatcher</span>
+            <span className="text-[10px] font-mono text-[#F5F3EF]">Custom Agents</span>
+            <span className="text-[8px] text-[#737373]">RAG &amp; Multi-Step</span>
           </div>
 
           {/* Node 2 */}
           <div className="p-2 rounded border border-[#B8A27C]/50 bg-[#1D1914] flex flex-col items-center shadow-sm">
             <div className="h-6 w-6 rounded bg-[#B8A27C]/20 text-[#B8A27C] flex items-center justify-center mb-1">
-              <Terminal size={13} />
+              <Database size={13} />
             </div>
-            <span className="text-[10px] font-mono text-[#B8A27C] font-semibold">Tool Caller</span>
-            <span className="text-[8px] text-[#A3A3A3]">ReAct Logic</span>
+            <span className="text-[10px] font-mono text-[#B8A27C] font-semibold">Knowledge Base</span>
+            <span className="text-[8px] text-[#A3A3A3]">Docs, URLs &amp; FAQs</span>
           </div>
 
           {/* Node 3 */}
           <div className="p-2 rounded border border-[#2C2C2C] bg-[#181818] flex flex-col items-center">
             <div className="h-6 w-6 rounded bg-[#242424] text-emerald-400 flex items-center justify-center mb-1">
-              <Database size={13} />
+              <Terminal size={13} />
             </div>
-            <span className="text-[10px] font-mono text-[#F5F3EF]">Vector Store</span>
-            <span className="text-[8px] text-[#737373]">Memory Index</span>
+            <span className="text-[10px] font-mono text-[#F5F3EF]">Embed Widget</span>
+            <span className="text-[8px] text-[#737373]">widget.v1.js + API</span>
           </div>
         </div>
 
@@ -246,24 +324,24 @@ export const ProjectMockup: React.FC<MockupProps> = ({ type }) => {
           <div className="flex items-center justify-between text-[#737373] pb-1.5 mb-1.5 border-b border-[#1E1E1E]">
             <span className="flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Live Execution Trace
+              Embeddable Widget &amp; REST API
             </span>
-            <span className="text-[#B8A27C]">Step 3/4</span>
+            <span className="text-[#B8A27C]">Ready to Deploy</span>
           </div>
           <p className="text-[#F5F3EF] leading-relaxed">
-            <span className="text-emerald-400">[EXEC]</span> fetchExternalDataset(target=&quot;competitor_apis&quot;)
+            &lt;script src=&quot;https://cdn.vyuha.ai/widget.v1.js&quot; data-agent-id=&quot;...&quot;&gt;
           </p>
           <p className="text-[#A3A3A3] leading-relaxed mt-0.5">
-            <span className="text-[#B8A27C]">[THOUGHT]</span> Parameter validation succeeded. Formatting 89 parsed entities into standardized JSON.
+            <span className="text-[#B8A27C]">[MARKETPLACE]</span> Install pre-built Code Reviewer, Lead Qual &amp; Research agents.
           </p>
         </div>
 
         {/* Footer info */}
         <div className="flex items-center justify-between pt-2 border-t border-[#202020] text-[10px] font-mono text-[#737373]">
           <span className="flex items-center gap-1 text-emerald-400">
-            <CheckCircle2 size={11} /> Human-in-the-loop Guardrail Active
+            <CheckCircle2 size={11} /> Rotatable Developer API Keys
           </span>
-          <span className="text-[#A3A3A3]">Latency: 180ms</span>
+          <span className="text-[#A3A3A3]">Playground Tested</span>
         </div>
       </div>
     </div>

@@ -18,18 +18,18 @@ export const timelineData: TimelineItem[] = [
   },
   {
     id: "ai-systems-research",
-    year: "2024",
+    year: "2024 - 2025",
     title: "Applied AI & Agent Systems Experimentation",
     organization: "Independent Technical Exploration",
     location: "Remote / Self-Directed",
     roleType: "Engineering Focus",
-    description: "Deep dive into autonomous agent design, structured prompt pipelines, tool invocation protocols, and low-latency LLM orchestration.",
+    description: "Deep dive into autonomous agent design, RAG knowledge bases, competitive signal synthesis, and low-latency LLM orchestration.",
     highlights: [
-      "Designed and prototyped the Custom AI Agent Platform with interactive tool-calling interfaces",
-      "Built multi-step prompt chains utilizing chain-of-thought and few-shot calibration for reliable JSON outputs",
-      "Implemented automated scraping and LLM synthesis pipelines for the Competitive Intelligence project"
+      "Built and deployed Vyuha, a custom AI agent & RAG chatbot platform with embeddable web widgets and REST APIs",
+      "Shipped Senro.AI for automated competitor tracking, threat scoring, battlecard generation, and strategic recommendations",
+      "Designed multi-step prompt chains utilizing chain-of-thought and structured context retrieval"
     ],
-    skillsApplied: ["Python", "Generative AI", "Prompt Engineering", "n8n", "FastAPI"]
+    skillsApplied: ["Python", "Generative AI", "RAG", "Prompt Engineering", "n8n"]
   },
   {
     id: "full-stack-craft",

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Github, Layers } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Github, Layers } from 'lucide-react';
 import { projectsData } from '../data/projects';
 import { Project } from '../types';
 import { ProjectMockup } from '../components/ProjectMockups';
@@ -29,7 +29,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
 
         <div className="flex items-center gap-2 font-mono text-xs text-[#A3A3A3]">
           <span className="inline-block h-2 w-2 rounded-full bg-[#B8A27C]" />
-          <span>3 Production-Grade Prototypes</span>
+          <span>{projectsData.length} Selected Systems &amp; Live Deployments</span>
         </div>
       </div>
 
@@ -123,24 +123,43 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
 
                   {/* Actions Bar */}
                   <div className="pt-6 flex flex-wrap items-center gap-3">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-lg bg-[#F5F3EF] px-4 py-2.5 text-xs font-semibold text-[#101010] transition-colors hover:bg-[#B8A27C]"
+                      >
+                        <ExternalLink size={14} />
+                        <span>Live Demo</span>
+                        <ArrowUpRight size={13} />
+                      </a>
+                    )}
+
                     <button
                       onClick={() => onSelectProject(project)}
-                      className="inline-flex items-center gap-2 rounded-lg bg-[#F5F3EF] px-4 py-2.5 text-xs font-semibold text-[#101010] transition-colors hover:bg-[#B8A27C]"
+                      className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold transition-colors ${
+                        project.liveUrl
+                          ? 'border border-[#2C2C2C] bg-[#1A1A1A] text-[#F5F3EF] hover:border-[#B8A27C]/60 hover:text-[#B8A27C]'
+                          : 'bg-[#F5F3EF] text-[#101010] hover:bg-[#B8A27C]'
+                      }`}
                     >
                       <Layers size={14} />
                       <span>Explore System Details</span>
                     </button>
 
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#2C2C2C] bg-[#1A1A1A] px-3.5 py-2.5 text-xs font-medium text-[#F5F3EF] transition-colors hover:border-[#B8A27C]/60 hover:text-[#B8A27C]"
-                    >
-                      <Github size={14} />
-                      <span>Repository</span>
-                      <ArrowUpRight size={13} className="text-[#737373]" />
-                    </a>
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#2C2C2C] bg-[#1A1A1A] px-3.5 py-2.5 text-xs font-medium text-[#F5F3EF] transition-colors hover:border-[#B8A27C]/60 hover:text-[#B8A27C]"
+                      >
+                        <Github size={14} />
+                        <span>Repository</span>
+                        <ArrowUpRight size={13} className="text-[#737373]" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
