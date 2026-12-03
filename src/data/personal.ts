@@ -3,6 +3,8 @@ export const personalData = {
   shortName: "Tanush",
   headline: "AI/ML Developer & Software Engineer",
   subHeadline: "Building intelligent products. Turning ideas into working solutions.",
+  resumeUrl: "/Nekkanti_Tanush_Sai_Resume.pdf",
+  resumeFileName: "Nekkanti_Tanush_Sai_Resume.pdf",
   roles: [
     "AI/ML Developer",
     "Full-Stack Developer",

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Printer, Mail, Phone, MapPin, Github } from 'lucide-react';
+import { X, Printer, Download, Mail, Phone, MapPin, Github } from 'lucide-react';
 import { personalData } from '../data/personal';
 import { skillCategories } from '../data/skills';
 import { projectsData } from '../data/projects';
@@ -9,9 +9,10 @@ import { timelineData } from '../data/timeline';
 interface ResumeModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onDownloadResume?: () => void;
 }
 
-export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
+export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose, onDownloadResume }) => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -34,7 +35,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8 overflow-y-auto print:p-0">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8 overflow-y-auto print:static print:inset-auto print:block print:p-0 print:overflow-visible">
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -50,10 +51,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 16 }}
           transition={{ duration: 0.25 }}
-          className="relative z-10 w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl border border-[#2E2E2E] bg-[#141414] shadow-2xl text-[#F5F3EF] print:max-h-none print:border-none print:shadow-none print:bg-white print:text-black print:rounded-none"
+          className="relative z-10 w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl border border-[#2E2E2E] bg-[#141414] shadow-2xl text-[#F5F3EF] print:max-h-none print:max-w-none print:w-full print:overflow-visible print:border-none print:shadow-none print:bg-white print:text-black print:rounded-none"
         >
           {/* Action Bar (Hidden on Print) */}
-          <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#262626] bg-[#141414]/95 px-6 py-4 backdrop-blur-md print:hidden">
+          <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#262626] bg-[#141414]/95 px-6 py-4 backdrop-blur-md print:hidden">
             <div className="flex items-center gap-2">
               <span className="font-mono text-xs text-[#B8A27C] font-semibold">
                 CURRICULUM VITAE
@@ -62,27 +63,38 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               <span className="text-xs font-mono text-[#A3A3A3]">Nekkanti Tanush Sai</span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={personalData.resumeUrl}
+                download={personalData.resumeFileName}
+                onClick={onDownloadResume}
+                className="flex items-center gap-1.5 rounded-lg bg-[#B8A27C] px-3.5 py-1.5 text-xs font-semibold text-[#101010] hover:bg-[#C8B695] transition-colors"
+                title="Download PDF Resume"
+              >
+                <Download size={13} />
+                <span>Download PDF</span>
+              </a>
+
               <button
                 onClick={handlePrint}
                 className="flex items-center gap-1.5 rounded-lg border border-[#2A2A2A] bg-[#1C1C1C] px-3 py-1.5 text-xs font-medium text-[#F5F3EF] hover:border-[#B8A27C]/60 hover:text-[#B8A27C] transition-colors"
-                title="Print or Save as PDF"
+                title="Print Resume"
               >
                 <Printer size={13} />
-                <span>Print / Save PDF</span>
+                <span>Print</span>
               </button>
 
               <a
                 href={`mailto:${personalData.contact.email}?subject=Resume Inquiry - Tanush Sai`}
-                className="flex items-center gap-1.5 rounded-lg bg-[#B8A27C] px-3 py-1.5 text-xs font-semibold text-[#101010] hover:bg-[#C8B695] transition-colors"
+                className="hidden sm:flex items-center gap-1.5 rounded-lg border border-[#2A2A2A] bg-[#1C1C1C] px-3 py-1.5 text-xs font-medium text-[#A3A3A3] hover:border-[#B8A27C]/60 hover:text-[#F5F3EF] transition-colors"
               >
                 <Mail size={13} />
-                <span>Contact Directly</span>
+                <span>Contact</span>
               </a>
 
               <button
                 onClick={onClose}
-                className="rounded-lg border border-[#2A2A2A] bg-[#1A1A1A] p-1.5 text-[#A3A3A3] hover:text-[#F5F3EF] transition-colors ml-2"
+                className="rounded-lg border border-[#2A2A2A] bg-[#1A1A1A] p-1.5 text-[#A3A3A3] hover:text-[#F5F3EF] transition-colors ml-1"
                 aria-label="Close modal"
               >
                 <X size={16} />

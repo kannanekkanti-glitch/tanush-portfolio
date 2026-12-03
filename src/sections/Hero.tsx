@@ -1,13 +1,14 @@
 import React from 'react';
-import { ArrowDown, ArrowUpRight, Github, FileText, Mail, Terminal } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Download, Github, FileText, Mail, Terminal } from 'lucide-react';
 import { personalData } from '../data/personal';
 
 interface HeroProps {
   onOpenResume: () => void;
+  onDownloadResume: () => void;
   onCopyEmail: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenResume, onCopyEmail }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenResume, onDownloadResume, onCopyEmail }) => {
   return (
     <section className="relative min-h-[92vh] flex flex-col justify-between pt-28 sm:pt-36 pb-12 px-6 sm:px-8 max-w-7xl mx-auto border-b border-[#222222]">
       {/* Background subtle watermark grid / noise */}
@@ -62,12 +63,23 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onCopyEmail }) => {
               <ArrowDown size={14} className="transition-transform group-hover:translate-y-0.5" />
             </a>
 
-            <button
-              onClick={onOpenResume}
+            <a
+              href={personalData.resumeUrl}
+              download={personalData.resumeFileName}
+              onClick={onDownloadResume}
               className="group inline-flex items-center gap-2 rounded-lg border border-[#2C2C2C] bg-[#181818] px-5 py-3 text-xs sm:text-sm font-medium text-[#F5F3EF] transition-all hover:border-[#B8A27C]/60 hover:bg-[#1F1F1F] hover:text-[#B8A27C]"
             >
-              <FileText size={14} className="text-[#B8A27C]" />
+              <Download size={14} className="text-[#B8A27C] transition-transform group-hover:translate-y-0.5" />
               <span>Download Resume</span>
+            </a>
+
+            <button
+              onClick={onOpenResume}
+              className="group inline-flex items-center gap-2 rounded-lg border border-[#2C2C2C] bg-[#181818] px-4 py-3 text-xs sm:text-sm font-medium text-[#A3A3A3] transition-all hover:border-[#B8A27C]/60 hover:text-[#F5F3EF]"
+              title="Preview Resume in Modal"
+            >
+              <FileText size={14} className="text-[#B8A27C]" />
+              <span>View CV</span>
             </button>
 
             <a

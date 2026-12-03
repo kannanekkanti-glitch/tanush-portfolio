@@ -30,63 +30,71 @@ export const App: React.FC = () => {
     handleShowToast(`Copied email to clipboard: ${personalData.contact.email}`);
   };
 
+  const handleDownloadResume = () => {
+    handleShowToast(`Downloading ${personalData.resumeFileName}...`);
+  };
+
   return (
-    <div className="relative min-h-screen bg-[#101010] text-[#F5F3EF] selection:bg-[#B8A27C]/25 selection:text-[#F5F3EF]">
-      {/* Non-intrusive Desktop Custom Cursor */}
-      <CustomCursor />
+    <div className="relative min-h-screen bg-[#101010] text-[#F5F3EF] selection:bg-[#B8A27C]/25 selection:text-[#F5F3EF] print:bg-white print:text-black print:min-h-0">
+      <div className={isResumeOpen ? 'print:hidden' : ''}>
+        {/* Non-intrusive Desktop Custom Cursor */}
+        <CustomCursor />
 
-      {/* Reading Scroll Progress Indicator */}
-      <ScrollProgress />
+        {/* Reading Scroll Progress Indicator */}
+        <ScrollProgress />
 
-      {/* Primary Sticky Header */}
-      <Navbar onOpenResume={() => setIsResumeOpen(true)} />
+        {/* Primary Sticky Header */}
+        <Navbar onOpenResume={() => setIsResumeOpen(true)} />
 
-      {/* Main Content Sections */}
-      <main>
-        {/* Section 01: Hero */}
-        <Hero
-          onOpenResume={() => setIsResumeOpen(true)}
-          onCopyEmail={handleCopyEmail}
+        {/* Main Content Sections */}
+        <main>
+          {/* Section 01: Hero */}
+          <Hero
+            onOpenResume={() => setIsResumeOpen(true)}
+            onDownloadResume={handleDownloadResume}
+            onCopyEmail={handleCopyEmail}
+          />
+
+          {/* Section 02: About Me */}
+          <About />
+
+          {/* Section 03: Technical Skills */}
+          <Skills />
+
+          {/* Section 04: Featured Projects */}
+          <Projects onSelectProject={(p) => setSelectedProject(p)} />
+
+          {/* Section 05: Experience & Learning */}
+          <Experience />
+
+          {/* Section 06: Achievements & Milestones */}
+          <Achievements />
+
+          {/* Section 07: Contact */}
+          <Contact onShowToast={handleShowToast} />
+        </main>
+
+        {/* Section 08: Footer */}
+        <Footer onOpenResume={() => setIsResumeOpen(true)} />
+
+        {/* Deep Architecture Project Case Study Modal */}
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
         />
 
-        {/* Section 02: About Me */}
-        <About />
-
-        {/* Section 03: Technical Skills */}
-        <Skills />
-
-        {/* Section 04: Featured Projects */}
-        <Projects onSelectProject={(p) => setSelectedProject(p)} />
-
-        {/* Section 05: Experience & Learning */}
-        <Experience />
-
-        {/* Section 06: Achievements & Milestones */}
-        <Achievements />
-
-        {/* Section 07: Contact */}
-        <Contact onShowToast={handleShowToast} />
-      </main>
-
-      {/* Section 08: Footer */}
-      <Footer onOpenResume={() => setIsResumeOpen(true)} />
-
-      {/* Deep Architecture Project Case Study Modal */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
+        {/* System Toast Notifications */}
+        <Toast
+          message={toastMessage}
+          onClose={() => setToastMessage(null)}
+        />
+      </div>
 
       {/* Printable / Downloadable Full Resume Modal */}
       <ResumeModal
         isOpen={isResumeOpen}
         onClose={() => setIsResumeOpen(false)}
-      />
-
-      {/* System Toast Notifications */}
-      <Toast
-        message={toastMessage}
-        onClose={() => setToastMessage(null)}
+        onDownloadResume={handleDownloadResume}
       />
     </div>
   );
