@@ -19,7 +19,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onDownloadResume, onCo
         <div className="flex items-center gap-2">
           <span className="text-[#B8A27C]">01 / INDEX</span>
           <span className="text-[#3E3E3E]">•</span>
-          <span>PORTFOLIO 2024–2025</span>
+          <span>PORTFOLIO 2026</span>
         </div>
         <div className="flex items-center gap-2">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />

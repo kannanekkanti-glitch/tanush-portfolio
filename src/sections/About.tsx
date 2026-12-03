@@ -62,7 +62,7 @@ export const About: React.FC = () => {
 
               {/* Card top */}
               <div className="relative z-10 flex items-center justify-between text-xs font-mono text-[#737373]">
-                <span className="text-[#B8A27C]">NTS / 2024</span>
+                <span className="text-[#B8A27C]">NTS / 2026</span>
                 <span>17.3850° N, 78.4867° E</span>
               </div>
 

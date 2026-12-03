@@ -3,7 +3,7 @@ import { TimelineItem } from '../types';
 export const timelineData: TimelineItem[] = [
   {
     id: "engineering-education",
-    year: "Present",
+    year: "Present (2026)",
     title: "B.Tech in Engineering",
     organization: "St. Mary's Engineering College",
     location: "India",
@@ -18,7 +18,7 @@ export const timelineData: TimelineItem[] = [
   },
   {
     id: "ai-systems-research",
-    year: "2024 - 2025",
+    year: "2026",
     title: "Applied AI & Agent Systems Experimentation",
     organization: "Independent Technical Exploration",
     location: "Remote / Self-Directed",
@@ -33,7 +33,7 @@ export const timelineData: TimelineItem[] = [
   },
   {
     id: "full-stack-craft",
-    year: "2023 - 2024",
+    year: "2025 - 2026",
     title: "Modern Full-Stack Development",
     organization: "Personal Project Milestones",
     location: "Remote / Self-Directed",
@@ -48,7 +48,7 @@ export const timelineData: TimelineItem[] = [
   },
   {
     id: "foundational-coding",
-    year: "2022 - 2023",
+    year: "2025 - 2026",
     title: "Algorithmic Problem Solving & Python Fundamentals",
     organization: "Self-Directed Learning",
     location: "India",
